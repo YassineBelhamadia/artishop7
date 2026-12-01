@@ -58,4 +58,12 @@ describe("Panier", () => {
     expect(total).to.equal(435); // 500 × 0,8 + 35
   })
 
+  it("TC07 – RAMADAN20 appliqué une seule fois", () => {
+    // Arrange: le client saisit le meme code deux fois
+    // Act
+    const total = calculerTotal([tajines], { ville: "Rabat", codes: ["RAMADAN20","RAMADAN20"] });
+    // Assert
+    expect(total).to.equal(435); // le code ne compte qu'une fois, 500 × 0,8 + 35
+  });
+
 });
