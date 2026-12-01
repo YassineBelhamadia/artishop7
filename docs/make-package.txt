@@ -1,0 +1,82 @@
+npm run test:unit
+
+> artishop@1.1.0 test:unit
+> mocha "test/unit/**/*.test.js"
+
+
+
+  Commande – paiement simulé (stub)
+    ✔ paiement accepté
+    ✔ paiement refusé
+
+  Panier
+    ✔ TC01 –  Quantité, limite basse invalide
+    ✔ TC02 – Quantité, limite basse valide
+    ✔ TC03 – Quantité, limite haute valide
+    ✔ TC04 – Quantité, limite haute invalide
+    ✔ TC05 – livraison payante sous 1 000 MAD
+    ✔ TC06 – livraison offerte des 1 000 MAD
+    ✔ applique RAMADAN20 (−20 %)
+    1) TC07 – RAMADAN20 appliqué une seule fois
+
+
+  9 passing (27ms)
+  1 failing
+
+  1) Panier
+       TC07 – RAMADAN20 appliqué une seule fois:
+
+      AssertionError: expected 355 to equal 435
+      + expected - actual
+
+      -355
+      +435
+      
+      at Context.<anonymous> (test/unit/panier.test.js:66:22)
+      at process.processImmediate (node:internal/timers:484:21)
+
+
+
+make: *** [Makefile:75: test-unit] Error 1
+npm run test:unit
+
+> artishop@1.1.0 test:unit
+> mocha "test/unit/**/*.test.js"
+
+
+
+  Commande – paiement simulé (stub)
+    ✔ paiement accepté
+    ✔ paiement refusé
+
+  Panier
+    ✔ TC01 –  Quantité, limite basse invalide
+    ✔ TC02 – Quantité, limite basse valide
+    ✔ TC03 – Quantité, limite haute valide
+    ✔ TC04 – Quantité, limite haute invalide
+    ✔ TC05 – livraison payante sous 1 000 MAD
+    ✔ TC06 – livraison offerte des 1 000 MAD
+    ✔ applique RAMADAN20 (−20 %)
+    ✔ TC07 – RAMADAN20 appliqué une seule fois
+
+
+  10 passing (28ms)
+
+npm run test:integration
+
+> artishop@1.1.0 test:integration
+> mocha "test/integration/**/*.test.js"
+
+
+
+  API ArtiShop (intégration : routes + règles métier)
+    ✔ GET /health répond ok (46ms)
+    ✔ GET /api/products renvoie le catalogue
+    ✔ POST /api/cart/total applique RAMADAN20 et la livraison
+
+
+  3 passing (93ms)
+
+mkdir -p dist
+tar -czf dist/artishop-1.1.0.tar.gz src public package.json package-lock.json README.md
+Archive créée : dist/artishop-1.1.0.tar.gz
